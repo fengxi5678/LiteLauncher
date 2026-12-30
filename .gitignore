@@ -1,0 +1,14 @@
+/target/
+/dist/
+/config.json
+/appearance.json
+/startup-state.json
+/action-usage.json
+/actions.json
+*.tmp
+*.exe
+*.zip
+*.pdb
+*.log
+/probe*.json
+/backup*/

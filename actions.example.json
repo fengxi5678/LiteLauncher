@@ -1,0 +1,23 @@
+{
+  "paths": {
+    "send": "D:\\Apps\\LocalSend\\localsend_app.exe"
+  },
+  "hidden": [],
+  "order": [
+    "custom-editor",
+    "zip"
+  ],
+  "actions": [
+    {
+      "id": "editor",
+      "title": "用记事本打开",
+      "exe": "C:\\Windows\\System32\\notepad.exe",
+      "types": [
+        "txt",
+        "md",
+        "log"
+      ],
+      "tags": "记事本 编辑 bj"
+    }
+  ]
+}
