@@ -1,46 +1,49 @@
 # LiteLauncher
 
-Windows x64 轻量启动器，使用 Rust 和原生 Win32 编写。用拼音找应用，在窗口之间切换，或直接对选中的一批文件执行动作。
+Windows x64 轻量启动器。用拼音找应用，用鼠标中键打开常用软件，或选中一批文件后直接搜索要执行的动作。
 
-[在线演示](https://fengxi5678.github.io/LiteLauncher/) · [下载便携版](https://github.com/fengxi5678/LiteLauncher/releases/download/v0.1.0/LiteLauncher-v0.1.0-windows-x64.zip) · [反馈问题](https://github.com/fengxi5678/LiteLauncher/issues)
+**[下载 Windows 便携版 v0.1.0](https://github.com/fengxi5678/LiteLauncher/releases/download/v0.1.0/LiteLauncher-v0.1.0-windows-x64.zip)** · [在线演示](https://fengxi5678.github.io/LiteLauncher/) · [使用指南](docs/guide.md) · [反馈问题](https://github.com/fengxi5678/LiteLauncher/issues)
 
-## 第一次使用
+## 三步快速上手
 
-解压到有写入权限的独立目录，运行 `lite-launcher.exe`。程序在系统托盘常驻，无需管理员权限。试用版未签名。升级前先从托盘退出，保留自己的 JSON 设置。
+1. 下载便携版压缩包，解压到有写入权限的独立目录。试用版未签名，运行无需管理员权限。
+2. 双击运行 `lite-launcher.exe`，程序会在系统托盘常驻。
+3. 按 `Alt + 空格`，输入 `记事本`，选中结果后按 `Enter` 打开。按 `Esc` 可收起搜索栏。
 
-| 操作 | 用途 |
+> **中键默认打开快速启动网格。** 如果你常用中键关闭浏览器标签页，右键托盘图标，选择「Ctrl+中键呼出」或「关闭中键绑定」。
+
+## 搜索应用、窗口和文件
+
+按 `Alt + 空格` 呼出搜索栏。应用名支持中文、全拼和首字母。要缩小搜索范围，在字母和关键词之间加一个空格。
+
+![按 Alt + 空格呼出的空搜索栏](docs/images/search.png)
+
+| 输入示例 | 搜索范围 |
 | --- | --- |
-| Alt + 空格 | 搜索应用、窗口和文件。支持应用名拼音、首字母，在前面加 `a `、`w `、`f ` 可限定范围 |
-| 鼠标中键 | 打开快速启动网格，添加或拖入程序，右键编辑，拖动排序。默认接管中键，可在托盘切换或关闭 |
-| 连按两次 Ctrl | 在 Arke、资源管理器或桌面选中文件后搜索动作。Tab 核对列表，滚轮或方向键选择，Enter 执行，Esc 退出 |
-| Ctrl + Shift + F10 | 查找当前窗口可访问的控件 |
-| Ctrl + Shift + F11 / F12 | 备用搜索 / 快速启动 |
+| `a bdwp` | 只找应用，例如已安装的百度网盘 |
+| `w 会议` | 只找已打开的窗口，例如标题里有「会议」的窗口 |
+| `f 报销` | 只找文件和文件夹，例如报销单所在的目录 |
 
-托盘中可以选择浅色、深色、羊皮纸等外观，也可以启用文件对话框跳转按钮。双击 Ctrl 要连续轻按同一侧，组合键和按住 Ctrl 点选文件不会计入。不同的文件管理器、虚拟目录和系统对话框支持程度有差异。
+应用搜索和窗口切换可直接使用。**全盘文件搜索**默认使用 Arke，也可以右键托盘图标，选择「切换搜索后端」改用正在运行的 Everything。两者任选其一，LiteLauncher 不另建全盘索引。
 
-## 搜索来源
+## 快速启动网格
 
-应用和窗口搜索独立可用。全盘文件搜索默认调用安装在当前用户目录的 Arke v1 API，也可在托盘切换至正在运行的 Everything IPC。一次仅查询一个后端，程序不建立第二份全盘索引。第三方软件须自行安装。便携软件可在托盘打开配置后把 `portable_roots` 设为目录列表，例如 `["D:\\Apps","D:\\scoop\\apps"]`，然后重载配置。
+按**鼠标中键**打开网格。点「添加」、按 `Insert` 或直接拖入程序，就能放入常用软件。
 
-## 文件动作
+点击图标或按对应数字键 `1`–`9` 启动。拖动图标调整顺序，按 `F2` 改名，右键可移除。关闭中键绑定后，仍可用 `Ctrl + Shift + F12` 打开网格。
 
-- 图片、媒体、文本、文件夹和压缩包会显示不同动作。输入 `fs` 找 LocalSend，`ys` 找压缩，`jy` 找解压。LocalSend 加入待发送列表后仍需你选择设备。
-- 7-Zip 快速压缩保存到原目录，采用首项名称加 .zip，重名自动编号。解压为每个包创建新目录。加密包可用 Bandizip 对话框处理。大批量选择受 Windows 命令行长度和目标程序多选能力限制。
-- 可复制 `actions.example.json` 为同目录的 `actions.json`，改成自己的绝对路径。下次双击 Ctrl 生效。仅使用信任的程序。每个所选路径作为一个独立参数传入，不经命令解释器。
-- `paths` 覆盖内置动作的程序路径。`hidden` 隐藏动作，`order` 按顺序置顶。其余同等匹配的结果按类别、使用次数和最近使用日期排序。常用 ID 包括 send、ps、irfan、xn、note、code、cursor、vlc、pot、mpv、open、pick、zip、extract、cd、bx、paths、names、reveal、props。
-- `actions` 定义自选程序，id 使用英文数字、连字符和下划线，置顶时加 custom- 前缀。types 可以是扩展名或 photo、text、archive、media、folder、file，留空代表全部。多选时每项都须符合条件。
+![带添加入口和编号的快速启动网格](docs/images/dial.png)
 
-## 本地数据
+## 对选中的文件执行动作
 
-程序使用 Windows 键鼠钩子识别快捷键，读取前台文件管理器选区。不会用模拟复制来捕获文件。程序目录下的 config.json 存放收藏和配置，appearance.json 存放外观，action-usage.json 记录动作类别、编号、次数和日期，startup-state.json 记录启动状态。退出后可删除 action-usage.json 重置排序。请勿随反馈公开个人配置或探测结果。
+在 Arke、资源管理器或桌面选中文件或文件夹，连续轻按两次同一侧的 `Ctrl`。顶部显示已选项目，按 `Tab` 可以核对完整列表。
 
-## 构建
+例如，装好 7-Zip 后，在同一目录选中两个文件，双击 `Ctrl`，输入 `ys`，选中「压缩为 ZIP」并按 `Enter`。压缩包会保存在原目录。
 
-Windows x64，Rust stable 和 Windows 资源编译器（MSVC 使用 rc.exe，GNU 使用 windres）。在项目根目录执行：
+![选中两个 txt 文件后输入 ys 筛选压缩动作](docs/images/actions.png)
 
-```powershell
-cargo test --locked
-cargo build --release --locked
-```
+动作列表随文件类型和本机软件变化。选中压缩包后输入 `jy` 查找解压动作，输入 `fs` 可将文件加入 LocalSend 待发送列表，再手动选择接收设备。7-Zip、Bandizip 和 LocalSend 需另行安装。
 
-产物位于 `target/release/lite-launcher.exe`。图标已内嵌。第三方依赖声明见 [THIRD-PARTY.txt](THIRD-PARTY.txt)。
+---
+
+[使用指南](docs/guide.md) 收录快捷键、文件对话框跳转、便携软件目录、自定义动作、常见问题和构建步骤。LiteLauncher 使用 Rust 和原生 Win32 编写，依赖声明见 [THIRD-PARTY.txt](THIRD-PARTY.txt)。
